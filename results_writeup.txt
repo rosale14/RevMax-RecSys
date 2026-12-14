@@ -1,0 +1,100 @@
+Code to run the programming algorithm: 
+(.venv310) yarelir@MacBook-Air-de-Yareli RevMax-RecSys % python checkpoint1.py
+
+Must be in the prompted environment, required dependencies and libraries will also be needed. 
+
+Demo run can be requested at rosale6@stolaf.edu.
+
+
+
+Users: (1000, 22)
+Items: (200, 23)
+
+User preview:
+   user_attr_0  user_attr_1  user_attr_2  user_attr_3  ...  user_attr_18  user_attr_19  user_idx     segment
+0     0.496714    -0.138264     0.647689     1.523030  ...     -0.908024     -1.412304         0      budget
+1     1.465649    -0.225776     0.067528    -1.424748  ...     -1.328186      0.196861         1     premium
+2     0.738467     0.171368    -0.115648    -0.301104  ...      0.331263      0.975545         2     premium
+3    -0.479174    -0.185659    -1.106335    -1.196207  ...      0.091761     -1.987569         3     premium
+4    -0.219672     0.357113     1.477894    -0.518270  ...      0.005113     -0.234587         4  mainstream
+
+[5 rows x 22 columns]
+
+Item preview:
+   item_attr_0  item_attr_1  item_attr_2  item_attr_3  ...  item_attr_19  item_idx     category       price
+0    -0.295928    -1.260644     0.646081     0.483321  ...      2.128468         0     clothing  100.918498
+1    -2.600536    -1.235706    -2.848527    -0.075304  ...     -0.869611         1         home  103.812892
+2     0.655100    -1.403138    -0.201186     1.327500  ...      0.517973         2        books  256.821517
+3    -1.341210    -0.290372     0.771192     1.413373  ...     -0.262497         3  electronics  118.114375
+4    -0.811005     0.744315     0.638923     0.217421  ...      0.786096         4  electronics  171.799634
+
+[5 rows x 23 columns]
+
+Interaction history: (1981, 46)
+
+Relevance distribution:
+1    1016
+0     965
+Name: relevance, dtype: int64
+
+Interaction preview:
+   user_idx  item_idx     price  relevance
+0       102       115  107.0649          1
+1       475       115  107.0649          0
+2       337       115  107.0649          1
+3       899       115  107.0649          0
+4       384       115  107.0649          0
+
+Training observations: 1584
+Testing observations: 397
+Number of processed features: 68
+
+KNN MODEL RESULTS
+-----------------
+Accuracy: 0.6675062972292192
+Precision: 0.6714285714285714
+Recall: 0.6911764705882353
+F1 Score: 0.6811594202898551
+ROC-AUC: 0.7243345524738394
+
+LOGISTIC REGRESSION RESULTS
+---------------------------
+
+L2 Regularization
+Accuracy: 0.9722921914357683
+Precision: 0.9707317073170731
+Recall: 0.9754901960784313
+F1 Score: 0.9731051344743277
+ROC-AUC: 0.9974093264248705
+
+L1 Regularization
+Accuracy: 0.9798488664987406
+Precision: 0.9803921568627451
+Recall: 0.9803921568627451
+F1 Score: 0.9803921568627451
+ROC-AUC: 0.9990094483389211
+
+RANDOM FOREST RESULTS
+---------------------
+Accuracy: 0.801007556675063
+Precision: 0.8078817733990148
+Recall: 0.803921568627451
+F1 Score: 0.8058968058968059
+ROC-AUC: 0.8594940566900334
+
+EXPECTED REVENUE COMPARISON
+        Model  Average Expected Revenue  Total Expected Revenue
+          KNN                    198.93               994626.50
+  Logistic L2                    268.98              1344878.19
+  Logistic L1                    271.18              1355884.10
+Random Forest                    165.98               829883.08
+
+TOP-5 RECOMMENDATION METRICS
+Precision@5: 0.9964
+Hit Rate: 1.0
+MRR: 0.9995
+NDCG@5: 0.9971
+
+
+
+ChatGPT used to debug and decode errors especially with unknown dependencies.

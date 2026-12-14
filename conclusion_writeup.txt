@@ -1,0 +1,205 @@
+# Personalized Product Recommendation System: Comparing Machine Learning Models for Revenue Optimization
+
+## Introduction
+
+The goal of this project was to develop a personalized product recommendation system that uses machine learning to 
+predict which products users are most likely to be interested in. Instead of simply recommending the most popular or 
+least expensive products, the system considers user characteristics, product characteristics, and product prices to 
+identify recommendations with higher potential revenue.
+
+The main objective was to compare different machine-learning models and determine which approach performed best at predicting 
+relevant products and maximizing expected revenue. I focused on four approaches: K-Nearest Neighbors (KNN), Logistic Regression 
+with L1 regularization, Logistic Regression with L2 regularization, and Random Forest.
+
+## Dataset and Data Generation
+
+Because the project uses a simulated recommendation environment, I generated a synthetic dataset using Python, NumPy, and Pandas.
+
+The dataset included:
+- 1,000 simulated users.
+- 200 simulated products.
+- 20 numerical attributes for each user.
+- 20 numerical attributes for each product.
+- Three user segments: budget, mainstream, and premium.
+- Four product categories: electronics, books, clothing, and home.
+
+Product prices were generated using a Gamma distribution to create variation in product prices.
+
+I then generated user-item interactions to represent potential purchases or interest in products. The resulting dataset 
+contained 1,981 interactions. Each interaction received a binary relevance label of 1 or 0. The label was determined using 
+the relationship between the user's attributes and the product's attributes.
+
+There were 1,016 relevant interactions and 965 non-relevant interactions.
+
+This synthetic dataset allowed me to compare different machine-learning approaches under controlled conditions.
+
+## Methods
+
+### Data preprocessing and feature engineering
+
+Before training the models, I divided the interaction data into training and testing sets using an 80/20 split. This resulted 
+in 1,584 training observations and 397 testing observations.
+
+I used two preprocessing techniques:
+- **StandardScaler:** Standardized numerical features so they would be on comparable scales.
+- **OneHotEncoder:** Converted categorical variables, such as user segments and product categories, into numerical representations.
+
+I also created 20 interaction features by multiplying each user's numerical attributes by the corresponding product attributes. 
+This allowed the models to capture relationships between individual users and products instead of evaluating user and product 
+characteristics separately.
+
+After preprocessing, the dataset contained 68 features.
+
+### Machine-learning models
+
+I compared four model approaches:
+
+**1. K-Nearest Neighbors (KNN)**
+
+KNN predicts relevance by comparing an observation with similar observations in the training dataset. I used five neighbors 
+to make predictions.
+
+**2. Logistic Regression with L2 Regularization**
+
+This model predicts the probability that a user-product interaction is relevant. L2 regularization helps limit overly large model 
+coefficients and reduce overfitting.
+
+**3. Logistic Regression with L1 Regularization**
+
+This approach also predicts relevance but uses L1 regularization. Unlike L2, L1 can shrink some coefficients to zero, which can 
+help simplify the model.
+
+**4. Random Forest**
+
+Random Forest combines multiple decision trees to make predictions. I used 100 trees, a maximum depth of 8, and a minimum of 
+5 observations per leaf.
+
+### Revenue optimization
+
+After training the models, I used their predicted probabilities to rank products for each user.
+
+The recommendation system calculates expected revenue using:
+
+**Expected Revenue = Purchase Probability × Product Price**
+
+For each user, products are ranked by expected revenue, and the five highest-ranked products are selected.
+
+This approach considers both the likelihood of a purchase and the potential value of the product.
+
+## Results and Model Comparison
+
+I evaluated the models using accuracy, precision, recall, F1 score, and ROC-AUC.
+
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| KNN | 66.75% | 67.14% | 69.12% | 68.12% | 0.7243 |
+| Logistic Regression (L2) | 97.23% | 97.07% | 97.55% | 97.31% | 0.9974 |
+| Logistic Regression (L1) | **97.98%** | **98.04%** | **98.04%** | **98.04%** | **0.9990** |
+| Random Forest | 80.10% | 80.79% | 80.39% | 80.59% | 0.8595 |
+
+Logistic Regression with L1 regularization performed best across all five classification metrics. It achieved an accuracy of 
+approximately 97.98% and a ROC-AUC of 0.9990.
+
+Logistic Regression with L2 regularization also performed very well, while Random Forest and KNN had lower classification 
+performance.
+
+### Expected revenue comparison
+
+I also compared the models based on the expected revenue generated by their top-five recommendations for each user.
+
+| Model | Average Expected Revenue | Total Expected Revenue |
+|---|---:|---:|
+| KNN | $198.93 | $994,626.50 |
+| Logistic Regression (L2) | $268.98 | $1,344,878.19 |
+| Logistic Regression (L1) | **$271.18** | **$1,355,884.10** |
+| Random Forest | $165.98 | $829,883.08 |
+
+Logistic Regression with L1 regularization achieved the highest average expected revenue at $271.18 per recommendation. 
+Across 5,000 recommendations, its total predicted expected revenue was $1,355,884.10.
+
+These values represent predicted expected revenue, not actual sales or revenue collected.
+
+##  Recommendation Evaluation
+
+In addition to classification performance and expected revenue, I evaluated the quality of the top-five recommendations 
+using four ranking metrics.
+
+| Metric | Result |
+|---|---:|
+| Precision@5 | 0.9964 |
+| Hit Rate | 1.0000 |
+| Mean Reciprocal Rank (MRR) | 0.9995 |
+| Normalized Discounted Cumulative Gain (NDCG@5) | 0.9971 |
+
+Precision@5 measures the proportion of relevant products among the five recommendations. The result of 0.9964 indicates that 
+approximately 99.64% of recommended products were relevant under the experiment's synthetic relevance labels.
+
+The Hit Rate of 1.0000 indicates that every user received at least one relevant recommendation. MRR measures how highly the first 
+relevant product was ranked, while NDCG evaluates the overall ordering of relevant products.
+
+Together, these metrics suggest that the system performed very well at identifying and ranking relevant products in this experiment.
+
+##  Discussion and Limitations
+
+Overall, Logistic Regression with L1 regularization was the strongest model among the four approaches tested. It achieved the highest 
+classification scores and the highest expected revenue. This suggests that modeling relationships between user and product attributes 
+can be useful when developing personalized recommendations.
+
+However, there are several limitations to consider.
+
+First, the dataset was synthetically generated rather than collected from actual customers. The relevance labels were created using the 
+same user-item attribute relationships that were later included as model features. This means the models were learning a pattern that was 
+already built into the data. It likely contributed to the unusually high classification and recommendation scores. These results should 
+not be interpreted as evidence that the system would achieve the same performance with real customers.
+
+Second, expected revenue is based on predicted purchase probabilities and product prices. It does not represent actual purchases or 
+realized revenue. A more complete evaluation would involve simulating customer responses and comparing the revenue actually generated 
+by different recommendation strategies.
+
+Finally, the implementation was developed as a standalone Python experiment using Pandas and scikit-learn. It was not fully integrated 
+with the official Sim4Rec competition simulator, so the results represent my own preliminary evaluation rather than official competition 
+results.
+
+## Conclusion
+
+This project explored how different machine-learning models can be used to create personalized product recommendations and optimize 
+expected revenue. By comparing KNN, Logistic Regression with L1 and L2 regularization, and Random Forest, I found that Logistic Regression 
+with L1 regularization performed best in my synthetic experiment.
+
+One of the most important parts of this project was combining predicted purchase probability with product price. This allowed the 
+recommendation system to prioritize products based on their potential revenue rather than relevance alone.
+
+Future improvements could include testing the system with more realistic purchasing data, comparing additional models, and evaluating 
+recommendations using simulated customer responses and actual revenue outcomes. I would also like to improve the system's ability to 
+adapt as users interact with more products over time.
+
+Overall, this project gave me experience with data generation, feature engineering, preprocessing, machine-learning model comparison, 
+and recommendation ranking. It also helped me understand how predictive models can be applied to business problems involving personalization 
+and revenue optimization.
+
+
+## References
+
+Sun, F., Zhang, P., Subbaraman, P., & Sun, Y. (2026). *RevMax: Revenue-Maximizing Recommendation System Competition*. UCLA Computer Science Department, Model AI Assignments, Gettysburg College. https://modelai.gettysburg.edu/2026/revmax/
+
+### Original Project Resources
+
+The following resources were referenced during the development of this project:
+
+- Data Generator: https://modelai.gettysburg.edu/2026/revmax/data_generator.py
+- Configuration File: https://modelai.gettysburg.edu/2026/revmax/config.py
+- Simulation Framework: https://modelai.gettysburg.edu/2026/revmax/simulator.py
+- Sample Recommenders: https://modelai.gettysburg.edu/2026/revmax/sample_recommenders.py
+- Evaluation Metrics: https://modelai.gettysburg.edu/2026/revmax/evaluation.py
+- Project Dependencies: https://modelai.gettysburg.edu/2026/revmax/requirements.txt
+
+### Tools
+
+- Python: https://www.python.org/
+- Pandas: https://pandas.pydata.org/
+- NumPy: https://numpy.org/
+- Scikit-learn: https://scikit-learn.org/
+
+## Acknowledgment
+ChatGPT was used as a supporting tool to troubleshoot programming errors, understand dependency issues, 
+and interpret technical concepts during development.
